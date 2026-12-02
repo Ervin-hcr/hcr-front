@@ -30,9 +30,9 @@ export default function Gallery() {
   useEffect(() => {
     const fetchPhotos = async () => {
       try {
-        const res = await fetch(
-          `${process.env.NEXT_PUBLIC_API_URL}/api/photos-travauxes?populate=image`
-        );
+       const res = await fetch(
+  `${process.env.NEXT_PUBLIC_API_URL}/api/photos-travauxes?populate=image&sort=createdAt:desc`
+);
         if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
         const data = await res.json();
 
